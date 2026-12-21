@@ -3,22 +3,38 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Constexpr-friendly niebloid version of `std::isnan`
+//
+
 #pragma once
 
-#include <cmath>    // isnan()
-#include <concepts> // floating_point
+#include <cmath>    // std::isnan()
+#include <concepts> // std::floating_point<>
 
-#include <tmc/macro/no_discard.hpp>
 
 namespace tmc {
 
-template <std::floating_point T>
-TMC_NO_DISCARD constexpr bool isnan(T value) noexcept {
-    if consteval {
-        return value != value;
-    } else {
-        return std::isnan(value);
+struct isnan_fn {
+    
+    template <std::floating_point T>
+    [[nodiscard]] static constexpr auto operator()( T value ) noexcept
+        -> bool
+    {
+        if consteval {
+            
+            return value != value; // cannot produce FE_INVALID since compile-time signaling NaN is a failure
+            
+        } else {
+            
+            return std::isnan( value ); // does not raise FE_INVALID
+            
+        }
     }
-}
+    
+};
+    
+inline constexpr auto isnan = isnan_fn{};
 
 } // namespace tmc

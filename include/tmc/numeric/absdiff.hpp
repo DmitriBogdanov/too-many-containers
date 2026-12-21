@@ -3,12 +3,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-#pragma once
-
 // Content:
 //
 //    Overflow-safe absolute difference of 2 values
 //
+
+#pragma once
 
 #include <tmc/concept/is_arithmetic.hpp> // tmc::is_arithmetic<>
 

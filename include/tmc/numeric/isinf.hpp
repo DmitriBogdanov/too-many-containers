@@ -3,26 +3,42 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Constexpr-friendly niebloid version of `std::isinf`
+//
+
 #pragma once
 
-#include <cmath>    // isinf()
-#include <concepts> // floating_point
-#include <limits>   // numeric_limits<>
+#include <cmath>    // std::isinf()
+#include <concepts> // std::floating_point<>
+#include <limits>   // std::numeric_limits<>
 
-#include <tmc/macro/no_discard.hpp>
 
 namespace tmc {
-
-template <std::floating_point T>
-TMC_NO_DISCARD constexpr bool isinf(T value) noexcept {
-    if consteval {
-        const bool is_positive_inf = (value == +std::numeric_limits<T>::infinity());
-        const bool is_negative_inf = (value == -std::numeric_limits<T>::infinity());
-
-        return is_positive_inf or is_negative_inf;
-    } else {
-        return std::isinf(value);
+    
+struct isinf_fn {
+    
+    template <std::floating_point T>
+    [[nodiscard]] static constexpr auto operator()( T value ) noexcept
+        -> bool
+    {
+        if consteval {
+            
+            const auto is_positive_inf = [&]{ return value == +std::numeric_limits<T>::infinity(); };
+            const auto is_negative_inf = [&]{ return value == -std::numeric_limits<T>::infinity(); };
+            
+            return is_positive_inf() or is_negative_inf();
+            
+        } else {
+            
+            return std::isinf( value );
+            
+        }
     }
-}
+    
+};
+
+inline constexpr auto isinf = isinf_fn{};
 
 } // namespace tmc

@@ -3,12 +3,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-#pragma once
-
 // Content:
 //
-//    Niebloid version of `std::abs()`
+//    Constexpr-friendly niebloid version of `std::abs()`
 //
+
+#pragma once
 
 #include <tmc/concept/is_arithmetic.hpp> // tmc::is_arithmetic<>
 
