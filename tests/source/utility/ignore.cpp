@@ -5,7 +5,8 @@
 
 #include <common/framework.hpp>
 
-#include <tmc/utility/ignore.hpp>
+#include <tmc/utility/ignore.hpp> // tmc::ignore
+
 
 namespace {
 
@@ -13,13 +14,16 @@ namespace {
 
 } // namespace
 
-TEST_CASE("Invocation ignore") {
-    tmc::ignore(true);
 
-    tmc::ignore(nodiscard_function()); // should not produce any warnings
+TEST_CASE( "tmc::ignore / Ignore invocation" )
+{
+    tmc::ignore( true );
+
+    tmc::ignore( nodiscard_function() ); // should not produce any warnings
 }
 
-TEST_CASE("Assignment ignore") {
+TEST_CASE( "tmc::ignore / Ignore assignment" )
+{
     tmc::ignore = true;
 
     tmc::ignore = nodiscard_function(); // should not produce any warnings

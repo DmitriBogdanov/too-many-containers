@@ -3,24 +3,30 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content: Niebloid that explicitly invokes copy constructor
+
 #pragma once
 
-#include <type_traits> // remove_cvref_t<>
-#include <utility>     // forward()
+#include <type_traits> // std::remove_cvref_t<>
 
-#include <tmc/concept/is_explicitly_copyable.hpp>
-#include <tmc/macro/no_discard.hpp>
-#include <tmc/requirement/is_nothrow_copy_constructible.hpp>
+#include <tmc/concept/is_explicitly_copyable.hpp> // tmc::is_explicitly_copyable<>
+#include <tmc/utility/forward.hpp>                // tmc::forward
+
 
 namespace tmc {
+    
+struct clone_fn {
+    
+    template <class T>
+        requires tmc::is_explicitly_copyable<T>
+    [[nodiscard]] static constexpr auto operator()( T && value )
+        -> auto
+    {
+        return std::remove_cvref_t<T>( tmc::forward<T>( value ) );
+    }
+    
+};
 
-// Deduce type & create explicit copy of the value
-template <class T, class V = std::remove_cvref_t<T>>
-    requires is_explicitly_copyable<V>
-TMC_NO_DISCARD auto clone(T&& value)
-    noexcept(is_nothrow_copy_constructible<V>)
-{
-    return V(std::forward<T>(value));
-}
+inline constexpr auto clone = clone_fn{};
 
 } // namespace tmc
