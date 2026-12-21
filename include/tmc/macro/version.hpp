@@ -3,7 +3,13 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Library version macros (semver 2.0)
+//
+
 #pragma once
+
 
 #define TMC_VERSION_MAJOR 0
 #define TMC_VERSION_MINOR 21

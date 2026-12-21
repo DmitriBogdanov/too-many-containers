@@ -3,12 +3,24 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Cross-platform `[[no_unique_address]]` attribute
+//
+
 #pragma once
 
+
 #ifdef TMC_DISABLE_NO_UNIQUE_ADDRESS
+
     #define TMC_NO_UNIQUE_ADDRESS
-#elif defined(_MSC_VER)
+    
+#elif defined( _MSC_VER )
+
     #define TMC_NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
+    
 #else
+
     #define TMC_NO_UNIQUE_ADDRESS [[no_unique_address]]
+    
 #endif

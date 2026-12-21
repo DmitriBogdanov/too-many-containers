@@ -3,20 +3,32 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Exception mode macros for `-fno-exception` builds
+//
+
 #pragma once
 
+
 #ifdef TMC_DISABLE_EXCEPTIONS
+
     #include <cstdlib> // std::abort()
+    
 #endif
 
 #ifdef TMC_DISABLE_EXCEPTIONS
-    #define TMC_TRY      if constexpr (true)
-    #define TMC_CATCH(x) if constexpr (false)
+
+    #define TMC_TRY        if constexpr (true)
+    #define TMC_CATCH( x ) if constexpr (false)
     #define TMC_RETHROW
-    #define TMC_THROW(x) std::abort()
+    #define TMC_THROW( x ) std::abort()
+    
 #else
-    #define TMC_TRY      try
-    #define TMC_CATCH(x) catch (x)
-    #define TMC_RETHROW  throw
-    #define TMC_THROW(x) throw ((x))
+
+    #define TMC_TRY        try
+    #define TMC_CATCH( x ) catch (x)
+    #define TMC_RETHROW    throw
+    #define TMC_THROW( x ) throw ((x))
+    
 #endif

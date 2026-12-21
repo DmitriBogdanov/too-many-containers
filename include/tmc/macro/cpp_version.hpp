@@ -3,12 +3,21 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Cross-platform C++ standard detection macro
+//
+
 #pragma once
 
-#if defined(_MSC_VER) and defined(_MSVC_LANG)
+#if defined( _MSC_VER ) and defined( _MSVC_LANG )
+
     #define TMC_CPP_VERSION _MSVC_LANG
+    
 #else
+
     #define TMC_CPP_VERSION __cplusplus
+    
 #endif
 
 #define TMC_CPP_20 202002L
