@@ -10,7 +10,7 @@
 #include <type_traits> // std::remove_cvref_t<>
 
 #include <tmc/concept/is_explicitly_copyable.hpp> // tmc::is_explicitly_copyable<>
-#include <tmc/utility/forward.hpp>                // tmc::forward
+#include <tmc/utility/forward.hpp>                // tmc::forward<>
 
 
 namespace tmc {
