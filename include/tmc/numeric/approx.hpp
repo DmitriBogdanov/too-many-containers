@@ -3,50 +3,68 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Floating-point wrapper that compares using `tmc::approx_order`.
+//
+//    A convenient and constexpr-friendly way of comparing floats with tolerance.
+//
+
 #pragma once
 
-#include <compare>  // std::partial_ordering
-#include <concepts> // floating_point
+#include <compare>  // std::partial_ordering, std::is_eq()
+#include <concepts> // std::floating_point<>
 #include <limits>   // std::numeric_limits<>
 
-#include <tmc/numeric/approx_order.hpp>
+#include <tmc/numeric/approx_order.hpp> // tmc::approx_order
+
 
 namespace tmc {
 
-// Floating-point value wrapper that compares floats as approximate using `tolerance`,
-// values with a difference below tolerance are considered to be equal.
-//
-// Floating-point type is deduced from the tolerance value.
-//
-template <auto compare_tolerance>
-    requires std::floating_point<decltype(compare_tolerance)>
+template <
+    std::floating_point auto abs_tolerance /* = epsilon */, 
+    std::floating_point auto rel_tolerance = abs_tolerance
+>
+    requires std::same_as<decltype( abs_tolerance ), decltype( rel_tolerance )>
 struct approx {
-    using value_type = decltype(compare_tolerance);
 
-    constexpr static value_type tolerance = compare_tolerance;
+    using value_type = decltype( abs_tolerance );
+    
+    constexpr static value_type absolute_tolerance = abs_tolerance;
+    constexpr static value_type relative_tolerance = rel_tolerance;
 
     value_type value = {};
 
 public:
-    // Non-explicit constructor enables heterogenous comparison with other
+
+    // Implicit conversion constructor enables heterogenous comparison with other
     // arithmetic types (they get implicitly converted before comparison), cases
     // where such conversion is narrowing should be caught by compiler warnings
-    constexpr approx(value_type value) noexcept : value(value) {}
+    
+    [[nodiscard]] constexpr approx( value_type value ) noexcept : value( value ) {}
 
     // Approximate comparator
-    TMC_NO_DISCARD
-    constexpr std::partial_ordering operator<=>(approx other) const noexcept {
-        return approx_order(this->value, other.value, tolerance);
+    //
+    //    Note: Partial ordering does not synthesize equality unless we explicitly specify it
+    //
+    
+    [[nodiscard]] constexpr std::partial_ordering operator<=>( approx other ) const noexcept {
+        
+        return tmc::approx_order( this->value, other.value, absolute_tolerance, relative_tolerance );
+        
     }
-
-    // Partial ordering does not synthesize equality unless we explicitly specify it
-    TMC_NO_DISCARD
-    constexpr bool operator==(approx other) const noexcept { return std::is_eq(*this <=> other); };
+    
+    [[nodiscard]] constexpr bool operator==( approx other ) const noexcept { return std::is_eq( *this <=> other ); };
+    
 };
 
-// `approx{ value }` should only work for floating-point values using their corresponding epsilon as
-// tolerance, we don't want `approx{ int{} }` to compile without manually specifying its interpretation
+// CTAD guides
+//
+//    `tmc::approx{ value }` should deduce for floating-point values using their corresponding epsilon as default tolerance, 
+//    non-floating-point cases such as `tmc::approx{ 0 }` should be discarded unless precision is explicitly provided.
+//
+
 template <std::floating_point T>
-approx(T) -> approx<std::numeric_limits<T>::epsilon()>;
+approx( T ) -> approx<std::numeric_limits<T>::epsilon(), std::numeric_limits<T>::epsilon()>;
 
 } // namespace tmc
