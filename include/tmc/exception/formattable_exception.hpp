@@ -19,6 +19,7 @@
 #include <tmc/utility/nothrow_format_buffer.hpp>   // tmc::nothrow_format_buffer<>
 #include <tmc/utility/source_location_capture.hpp> // tmc::source_location_capture<>
 
+
 namespace tmc {
 
 template <std::size_t capacity = 512>

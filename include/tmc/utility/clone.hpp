@@ -3,7 +3,10 @@
 //
 // SPDX-License-Identifier: MIT
 
-// Content: Niebloid that explicitly invokes copy constructor
+// Content:
+// 
+//    Niebloid that explicitly invokes copy constructor
+//
 
 #pragma once
 

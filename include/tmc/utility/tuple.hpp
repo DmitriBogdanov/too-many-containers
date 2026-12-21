@@ -3,7 +3,10 @@
 //
 // SPDX-License-Identifier: MIT
 
-// Content: Tuple type used by the library
+// Content: 
+// 
+//    Default tuple type used by the library
+//
 
 // Note: API stub for future re-implementation. Using modern metaprogramming `std::tuple` 
 //       can be implemented in a significantly more efficient manner (both in terms of 

@@ -12,6 +12,7 @@
 
 #include <tmc/exception/formattable_exception.hpp>
 
+
 namespace tmc {
 
 struct runtime_error : tmc::formattable_exception<> {

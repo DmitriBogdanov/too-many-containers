@@ -3,7 +3,10 @@
 //
 // SPDX-License-Identifier: MIT
 
-// Content: Niebloid that explicitly discards arguments
+// Content: 
+// 
+//    Niebloid that explicitly discards its arguments and assignment
+//
 
 #pragma once
 
