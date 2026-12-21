@@ -5,17 +5,30 @@
 
 #pragma once
 
-#include <tmc/concept/is_arithmetic.hpp>
-#include <tmc/macro/no_discard.hpp>
+// Content:
+//
+//    Overflow-safe absolute difference of 2 values
+//
+
+#include <tmc/concept/is_arithmetic.hpp> // tmc::is_arithmetic<>
+
 
 namespace tmc {
 
-template <is_arithmetic R, is_arithmetic L>
-TMC_NO_DISCARD constexpr auto absdiff(R lhs, L rhs) noexcept {
-    const auto common_lhs = static_cast<std::common_type_t<R, L>>(lhs);
-    const auto common_rhs = static_cast<std::common_type_t<R, L>>(rhs);
+struct absdiff_fn {
     
-    return (common_lhs > common_rhs) ? (common_lhs - common_rhs) : (common_rhs - common_lhs);
-}
+    template <tmc::is_arithmetic T1, tmc::is_arithmetic T2>
+    [[nodiscard]] static constexpr auto operator()( T1 lhs, T2 rhs ) noexcept
+        -> auto
+    {
+        const auto common_lhs = static_cast<std::common_type_t<T1, T2>>( lhs );
+        const auto common_rhs = static_cast<std::common_type_t<T1, T2>>( rhs );
+        
+        return (common_lhs >= common_rhs) ? (common_lhs - common_rhs) : (common_rhs - common_lhs);
+    }
+    
+};
+    
+inline constexpr auto absdiff = absdiff_fn{};
 
 } // namespace tmc

@@ -13,14 +13,14 @@
 
 namespace tmc {
 
-struct ignore_t {
+struct ignore_fn {
 
     static constexpr void operator()( [[maybe_unused]] auto && ... ) noexcept {}
 
-    constexpr const ignore_t & operator=( [[maybe_unused]] auto && ) const noexcept { return *this; }
+    constexpr const ignore_fn & operator=( [[maybe_unused]] auto && ) const noexcept { return *this; }
     
 };
 
-inline constexpr auto ignore = ignore_t{};
+inline constexpr auto ignore = ignore_fn{};
 
 } // namespace tmc

@@ -5,14 +5,27 @@
 
 #pragma once
 
-#include <tmc/concept/is_arithmetic.hpp>
-#include <tmc/macro/no_discard.hpp>
+// Content:
+//
+//    Niebloid version of `std::abs()`
+//
+
+#include <tmc/concept/is_arithmetic.hpp> // tmc::is_arithmetic<>
+
 
 namespace tmc {
 
-template <is_arithmetic T>
-TMC_NO_DISCARD constexpr T abs(T value) noexcept {
-    return value >= T(0) ? value : -value;
-}
+struct abs_fn {
+    
+    template <tmc::is_arithmetic T>
+    [[nodiscard]] static constexpr auto operator()( T value ) noexcept
+        -> T
+    {
+        return value >= T( 0 ) ? value : -value;
+    }
+    
+};
+    
+inline constexpr auto abs = abs_fn{};
 
 } // namespace tmc
