@@ -3,17 +3,20 @@
 //
 // SPDX-License-Identifier: MIT
 
-#pragma once
-
-#include <tuple> // tuple<>, make_tuple(), forward_as_tuple(), apply(), get()
-
-namespace tmc {
+// Content: Tuple type used by the library
 
 // Note: API stub for future re-implementation. Using modern metaprogramming `std::tuple` 
 //       can be implemented in a significantly more efficient manner (both in terms of 
 //       compile time overhead and runtime overhead). The reason same optimization
 //       cannot be applied to the standard tuple is ABI ossification, see
 //       https://github.com/codeinred/tuplet and Boost.Beast internals for more details.
+
+#pragma once
+
+#include <tuple> // std::tuple<>, std::make_tuple(), std::forward_as_tuple(), std::apply(), std::get()
+
+
+namespace tmc {
 
 template <class... Args>
 using tuple = std::tuple<Args...>;
