@@ -5,7 +5,16 @@
 
 #pragma once
 
-#include <optional> // optional<>
+// Content: 
+// 
+//    Default optional type used by the library
+//
+
+// Note: This header exists mostly as a potential customization point, we might want to support 
+//       reference types, ranges and `void` instantiation. C++26 delivers on everything except `void`.
+
+#include <optional> // std::optional<>
+
 
 namespace tmc {
 
@@ -15,8 +24,5 @@ using optional = std::optional<T>;
 using nullopt_t = std::nullopt_t;
 
 inline constexpr nullopt_t nullopt = std::nullopt;
-
-// Note: API left as customization point, we might want to support reference types,
-//       ranges and `void` instantiation. C++26 delivers on everything except `void`.
 
 } // namespace tmc

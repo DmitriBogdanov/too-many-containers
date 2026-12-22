@@ -5,7 +5,7 @@
 
 // Content:
 //
-//    Output iterator using `container.emplace_back()`
+//    Output iterator using `container.emplace()`
 // 
 //    API matches the standard back inserter, with additional unpacking capabilities using `tmc::emplace_args<>`.
 //
