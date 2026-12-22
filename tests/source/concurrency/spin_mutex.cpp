@@ -5,14 +5,16 @@
 
 #include <common/framework.hpp>
 
-#include <mutex>
-#include <shared_mutex>
+#include <mutex>        // std::mutex
+#include <shared_mutex> // std::shared_mutex
 
-#include <tmc/concurrency/spin_mutex.hpp>
-#include <tmc/requirement/satisfies_mutex.hpp>
+#include <tmc/concurrency/spin_mutex.hpp>      // tmc::spin_mutex<>
+#include <tmc/requirement/satisfies_mutex.hpp> // tmc::satisfies_mutex<>
 
-TEST_CASE("Compile-time requirements") {
-    static_assert(tmc::satisfies_mutex<std::       mutex>);
-    static_assert(tmc::satisfies_mutex<std::shared_mutex>);
-    static_assert(tmc::satisfies_mutex<tmc::  spin_mutex>);
+
+TEST_CASE( "tmc::spin_mutex / Constraints" )
+{
+    static_assert( tmc::satisfies_mutex<std::       mutex> );
+    static_assert( tmc::satisfies_mutex<std::shared_mutex> );
+    static_assert( tmc::satisfies_mutex<tmc::  spin_mutex> );
 }
