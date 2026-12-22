@@ -5,11 +5,11 @@
 
 #pragma once
 
-#include <concepts> // constructible_from<>
+#include <concepts> // std::constructible_from<>
 
 namespace tmc {
 
 template <class T>
-concept is_explicitly_copyable = std::constructible_from<T, const T&>;
+concept is_explicitly_copyable = std::constructible_from<T, const T &>;
 
 } // namespace tmc
