@@ -27,19 +27,19 @@ class spin_mutex {
 
 public:
 
-    bool try_lock() noexcept {
+    constexpr bool try_lock() noexcept {
         
         return not this->flag.test_and_set( std::memory_order_acquire );
         
     }
 
-    void lock() noexcept {
+    constexpr void lock() noexcept {
         
         while (this->flag.test_and_set( std::memory_order_acquire )) {}
         
     }
 
-    void unlock() noexcept {
+    constexpr void unlock() noexcept {
         
         this->flag.clear( std::memory_order_release );
         

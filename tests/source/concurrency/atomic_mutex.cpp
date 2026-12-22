@@ -6,7 +6,7 @@
 #include <common/framework.hpp>
 
 #include <mutex>        // std::mutex
-#include <shared_mutex> // shared_mutex
+#include <shared_mutex> // std::shared_mutex
 
 #include <tmc/concurrency/atomic_mutex.hpp>    // tmc::atomic_mutex
 #include <tmc/requirement/satisfies_mutex.hpp> // tmc::satisfies_mutex<>
