@@ -3,26 +3,30 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Output iterator using `container.emplace_front()`
+// 
+//    API matches the standard front inserter, with additional unpacking capabilities using `tmc::emplace_args<>`.
+//
+
 #pragma once
 
-#include <cstddef>  // ptrdiff_t
-#include <iterator> // output_iterator_tag
-#include <memory>   // addressof()
-#include <utility>  // forward()
+#include <cstddef>  // std::ptrdiff_t
+#include <iterator> // std::output_iterator_tag
 
-#include <tmc/concept/has_emplace_front.hpp>
-#include <tmc/iterator/emplace_args.hpp>
-#include <tmc/requirement/has_nothrow_emplace_front.hpp>
+#include <tmc/concept/has_emplace_front.hpp> // tmc::has_emplace_front<>
+#include <tmc/iterator/emplace_args.hpp>     // tmc::emplace_args<>
+#include <tmc/utility/addressof.hpp>         // tmc::addressof
+#include <tmc/utility/forward.hpp>           // tmc::forward
+#include <tmc/utility/move.hpp>              // tmc::move
+
 
 namespace tmc {
 
-// `std::front_insert_iterator` / `std::front_inserter()` equivalent that uses emplacement instead of insertion.
-// In some cases this allows iterator to work more efficiently or support more restrictive classes.
-//
-// Provided API is a perfect match of its inserting counterpart.
-//
 template <class Container>
 struct front_emplace_iterator {
+    
     using iterator_category = std::output_iterator_tag;
     using value_type        = void;
     using difference_type   = std::ptrdiff_t;
@@ -32,70 +36,73 @@ struct front_emplace_iterator {
 
 protected:
 
-    container_type* c;
+    container_type * c;
 
 public:
-    explicit constexpr front_emplace_iterator(container_type& c) noexcept : c(std::addressof(c)) {}
 
-    constexpr front_emplace_iterator& operator* (   ) noexcept { return *this; }
-    constexpr front_emplace_iterator& operator++(   ) noexcept { return *this; }
-    constexpr front_emplace_iterator& operator++(int) noexcept { return *this; }
+    [[nodiscard]] explicit constexpr front_emplace_iterator( container_type & c ) noexcept : c( tmc::addressof( c ) ) {}
 
-    // Regular single-argument emplacement
+    constexpr front_emplace_iterator & operator* (   ) noexcept { return *this; }
+    constexpr front_emplace_iterator & operator++(   ) noexcept { return *this; }
+    constexpr front_emplace_iterator & operator++(int) noexcept { return *this; }
+
+    // Single-argument emplacement
+    
     template <class Arg>
-        requires has_emplace_front<container_type, Arg>
-    constexpr front_emplace_iterator& operator=(Arg&& arg)
-        noexcept(has_nothrow_emplace_front<container_type, Arg>)
+        requires tmc::has_emplace_front<container_type, Arg>
+    constexpr auto operator=( Arg && arg )
+        -> front_emplace_iterator &
     {
-        this->c->emplace_front(std::forward<Arg>(arg));
+        this->c->emplace_front( tmc::forward<Arg>( arg ) );
         
         return *this;
     }
 
     // Multi-argument emplacement with `tmc::emplace_args<>`
+    
     template <class... Args>
-        requires has_emplace_front<container_type, Args...>
-    constexpr front_emplace_iterator& operator=(emplace_args<Args...>&& packed_args)
-        noexcept(has_nothrow_emplace_front<container_type, Args...>)
+        requires tmc::has_emplace_front<container_type, Args...>
+    constexpr auto operator=( tmc::emplace_args<Args...> && packed_args )
+        -> front_emplace_iterator &
     {
-        tmc::apply(
-            [&](auto&&... args) { this->c->emplace_front(std::forward<decltype(args)>(args)...); },
-            std::move(packed_args.value)
-        );
+        const auto emplace = [&]( auto && ... args ) { this->c->emplace_front( tmc::forward<decltype(args)>( args )... ); };
+        
+        tmc::apply( emplace, tmc::move( packed_args.value ) );
         
         return *this;
     }
 
     template <class... Args>
-        requires has_emplace_front<container_type, Args...>
-    constexpr front_emplace_iterator& operator=(emplace_args<Args...>& packed_args)
-        noexcept(has_nothrow_emplace_front<container_type, Args...>)
+        requires tmc::has_emplace_front<container_type, Args...>
+    constexpr auto operator=( tmc::emplace_args<Args...> & packed_args )
+        -> front_emplace_iterator &
     {
-        tmc::apply([&](auto&&... args) {
-            this->c->emplace_front(std::forward<decltype(args)>(args)...); },
-            packed_args.value
-        );
+        const auto emplace = [&]( auto && ... args ) { this->c->emplace_front( tmc::forward<decltype(args)>( args )... ); };
+        
+        tmc::apply( emplace, packed_args.value );
         
         return *this;
     }
 
     template <class... Args>
-        requires has_emplace_front<container_type, Args...>
-    constexpr front_emplace_iterator& operator=(const emplace_args<Args...>& packed_args)
-        noexcept(has_nothrow_emplace_front<container_type, Args...>)
+        requires tmc::has_emplace_front<container_type, Args...>
+    constexpr auto operator=( const tmc::emplace_args<Args...> & packed_args)
+        -> front_emplace_iterator &
     {
-        tmc::apply(
-            [&](auto&&... args) { this->c->emplace_front(std::forward<decltype(args)>(args)...); },
-            packed_args.value
-        );
+        const auto emplace = [&]( auto && ... args ) { this->c->emplace_front( tmc::forward<decltype(args)>( args )... ); };
+        
+        tmc::apply( emplace, packed_args.value );
         
         return *this;
     }
+    
 };
 
 template <class Container>
-TMC_NO_DISCARD constexpr auto front_emplacer(Container& c) noexcept {
-    return front_emplace_iterator<Container>{ c };
+[[nodiscard]] constexpr auto front_emplacer( Container & c ) noexcept {
+    
+    return tmc::front_emplace_iterator<Container>{ c };
+    
 }
 
 } // namespace tmc
