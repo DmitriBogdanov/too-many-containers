@@ -6,6 +6,7 @@
 #include <common/framework.hpp>
 
 #include <algorithm> // std::ranges::max
+#include <concepts>  // std::same_as<>
 #include <optional>  // std::optional<>
 #include <vector>    // std::vector<>
 
@@ -41,12 +42,30 @@ TEST_CASE( "tmc::try_execute / Non-empty range" )
     static_assert( std::same_as<checked_result_type, correct_result_type> );
 }
 
-TEST_CASE( "tmc::try_execute / Void return" )
+TEST_CASE( "tmc::try_execute / Empty void return" )
 {
     using range_type = std::vector<int>;
     
+    const auto res = tmc::try_execute( tmc::ignore, range_type{} );
+    
+    CHECK( res == false );
+    
     using checked_result_type = tmc::try_execute_result_t<decltype( tmc::ignore ), range_type>;
-    using correct_result_type = std::true_type;
+    using correct_result_type = bool;
+    
+    static_assert( std::same_as<checked_result_type, correct_result_type> );
+}
+
+TEST_CASE( "tmc::try_execute / Non-empty void return" )
+{
+    using range_type = std::vector<int>;
+    
+    const auto res = tmc::try_execute( tmc::ignore, range_type{ 2, 7, 3 } );
+    
+    CHECK( res == true );
+    
+    using checked_result_type = tmc::try_execute_result_t<decltype( tmc::ignore ), range_type>;
+    using correct_result_type = bool;
     
     static_assert( std::same_as<checked_result_type, correct_result_type> );
 }

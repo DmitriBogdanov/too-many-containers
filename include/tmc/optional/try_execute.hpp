@@ -13,7 +13,7 @@
 //    
 //       > const auto max = tmc::try_execute( std::ranges::max, range ).value_or( 0 );
 //
-//    If passed functor returns `void`, optional is replaced with `std::true_type`.
+//    If passed functor returns `void`, optional is replaced with boolean.
 //
 
 #include <concepts>    // std::invocable<>
@@ -36,7 +36,7 @@ class try_execute_result {
     
 public:
 
-    using type = std::conditional_t<tmc::is_non_void<invoke_result>, std::optional<invoke_result>, std::true_type>;
+    using type = std::conditional_t<tmc::is_non_void<invoke_result>, std::optional<invoke_result>, bool>;
     
 };
 
@@ -67,9 +67,7 @@ struct try_execute_fn {
         }
         else {
             
-            std::invoke( func, std::forward<Range>( range ), std::forward<Args>( args )... );
-            
-            return result_type{};
+            return (std::invoke( func, std::forward<Range>( range ), std::forward<Args>( args )... ), true);
             
         }
     }
