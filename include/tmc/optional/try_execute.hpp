@@ -20,7 +20,7 @@
 #include <functional>  // std::invoke()
 #include <optional>    // std::optional<>
 #include <ranges>      // std::ranges::input_range<>, std::ranges::empty()
-#include <type_traits> // std::conditional_t<>, std::invoke_result_t<>, std::true_type
+#include <type_traits> // std::conditional_t<>, std::invoke_result_t<>
 #include <utility>     // std::forward()
 
 #include <tmc/concept/is_non_void.hpp> // tmc::is_non_void
