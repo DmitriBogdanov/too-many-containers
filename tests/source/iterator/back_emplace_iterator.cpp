@@ -13,7 +13,7 @@
 #include <tmc/iterator/back_emplace_iterator.hpp> // tmc::back_emplace_iterator<>
 
 
-TEST_CASE( "tmc::back_emplace_iterator / Constraints" )
+TEST_CASE( "tmc::back_emplace_iterator<> / Constraints" )
 {
     using container = std::vector<int>;
 
@@ -59,7 +59,7 @@ TEST_CASE( "tmc::back_emplace_iterator / Constraints" )
     static_assert( std::same_as<tmc_iterator, decltype( tmc::back_emplacer( c ) )> );
 }
 
-TEST_CASE( "tmc::back_emplace_iterator / Single-argument emplacement" )
+TEST_CASE( "tmc::back_emplace_iterator<> / Single-argument emplacement" )
 {
     using container = std::vector<int>;
     
@@ -94,7 +94,7 @@ namespace {
     
 } // namespace
 
-TEST_CASE( "tmc::back_emplace_iterator / Multi-argument emplacement" )
+TEST_CASE( "tmc::back_emplace_iterator<> / Multi-argument emplacement" )
 {
     using container = std::vector<multi_argument_constructible>;
     
