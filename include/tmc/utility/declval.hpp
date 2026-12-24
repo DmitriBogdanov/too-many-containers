@@ -5,7 +5,7 @@
 
 // Content: 
 // 
-//    Standalone implementation of `std::declval()`
+//    Standalone niebloid implementation of `std::declval()`
 //
 
 #pragma once

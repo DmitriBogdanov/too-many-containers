@@ -5,7 +5,7 @@
 
 // Content: 
 // 
-//    Niebloid version of `std::forward()`
+//    Standalone niebloid implementation of `std::forward()`
 //
 
 #pragma once

@@ -6,8 +6,8 @@
 #include <common/framework.hpp>
 
 #include <concepts> // std::same_as<>
-#include <utility>  // std::declval()
 
+#include <tmc/utility/declval.hpp> // tmc::declval<>
 #include <tmc/utility/forward.hpp> // tmc::forward<>
 
 
@@ -17,9 +17,9 @@ TEST_CASE( "tmc::forward" )
     using cref_correct_type = const int & ;
     using tref_correct_type =       int &&;
     
-    using lref_checked_type = decltype( tmc::forward<lref_correct_type>( std::declval<lref_correct_type>() ) );
-    using cref_checked_type = decltype( tmc::forward<cref_correct_type>( std::declval<cref_correct_type>() ) );
-    using tref_checked_type = decltype( tmc::forward<tref_correct_type>( std::declval<tref_correct_type>() ) );
+    using lref_checked_type = decltype( tmc::forward<lref_correct_type>( tmc::declval<lref_correct_type>() ) );
+    using cref_checked_type = decltype( tmc::forward<cref_correct_type>( tmc::declval<cref_correct_type>() ) );
+    using tref_checked_type = decltype( tmc::forward<tref_correct_type>( tmc::declval<tref_correct_type>() ) );
     
     static_assert( std::same_as<lref_checked_type, lref_correct_type> );
     static_assert( std::same_as<cref_checked_type, cref_correct_type> );

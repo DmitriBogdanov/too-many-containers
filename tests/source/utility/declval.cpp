@@ -10,7 +10,7 @@
 #include <tmc/utility/declval.hpp> // tmc::declval<>
 
 
-TEST_CASE( "tmc::declval" )
+TEST_CASE( "tmc::declval<>" )
 {
     static_assert( std::same_as<decltype( tmc::declval<bool>() ), bool &&> );
     static_assert( std::same_as<decltype( tmc::declval<void>() ), void   > );

@@ -5,25 +5,25 @@
 
 // Content:
 // 
-//    Niebloid version of `std::move()`
+//    Standalone niebloid implementation of `std::move()`
 //
 
 #pragma once
 
-#include <utility> // std::move()
-
-#include <tmc/utility/forward.hpp> // tmc::forward<>
+#include <type_traits> // std::remove_reference_t<>
 
 
 namespace tmc {
-    
+
 struct move_fn {
     
     template <class T>
     [[nodiscard]] static constexpr auto operator()( T && value )
         -> decltype(auto)
     {
-        return std::move( tmc::forward<T>( value ) );
+        using value_type = std::remove_reference_t<T>;
+        
+        return static_cast<value_type &&>( static_cast<T &&>( value ) );
     }
     
 };

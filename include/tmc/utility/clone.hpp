@@ -5,7 +5,7 @@
 
 // Content:
 // 
-//    Niebloid that explicitly invokes copy constructor
+//    Niebloid that invokes explicit copy constructor
 //
 
 #pragma once
@@ -13,7 +13,6 @@
 #include <type_traits> // std::remove_cvref_t<>
 
 #include <tmc/concept/is_explicitly_copyable.hpp> // tmc::is_explicitly_copyable<>
-#include <tmc/utility/forward.hpp>                // tmc::forward<>
 
 
 namespace tmc {
@@ -25,7 +24,9 @@ struct clone_fn {
     [[nodiscard]] static constexpr auto operator()( T && value )
         -> auto
     {
-        return std::remove_cvref_t<T>( tmc::forward<T>( value ) );
+        using value_type = std::remove_cvref_t<T>;
+        
+        return value_type( static_cast<T &&>( value ) );
     }
     
 };
