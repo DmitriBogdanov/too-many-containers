@@ -17,13 +17,13 @@
 //
 
 #include <concepts>    // std::invocable<>
-#include <functional>  // std::invoke()
 #include <optional>    // std::optional<>
 #include <ranges>      // std::ranges::input_range<>, std::ranges::empty()
 #include <type_traits> // std::conditional_t<>, std::invoke_result_t<>
-#include <utility>     // std::forward()
 
 #include <tmc/concept/is_non_void.hpp> // tmc::is_non_void
+#include <tmc/functional/invoke.hpp>   // tmc::invoke
+#include <tmc/utility/forward.hpp>     // tmc::forward
 
 
 namespace tmc {
@@ -62,12 +62,12 @@ struct try_execute_fn {
         
         if constexpr (tmc::is_non_void<std::invoke_result_t<Func, Range, Args...>>) {
             
-            return result_type{ std::invoke( func, std::forward<Range>( range ), std::forward<Args>( args )... ) };
+            return result_type{ tmc::invoke( func, tmc::forward<Range>( range ), tmc::forward<Args>( args )... ) };
             
         }
         else {
             
-            return (std::invoke( func, std::forward<Range>( range ), std::forward<Args>( args )... ), true);
+            return (tmc::invoke( func, tmc::forward<Range>( range ), tmc::forward<Args>( args )... ), true);
             
         }
     }

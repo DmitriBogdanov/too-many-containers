@@ -19,14 +19,15 @@
 #pragma once
 
 #include <optional>    // std::optional<>
-#include <type_traits> // std::conditional_t<>,
-#include <utility>     // std::declval(), std::move()
+#include <type_traits> // std::conditional_t<>
 
 #include <tmc/concept/has_empty.hpp>       // tmc::has_empty<>
 #include <tmc/concept/has_front.hpp>       // tmc::has_front<>
 #include <tmc/concept/has_pop.hpp>         // tmc::has_pop<>
 #include <tmc/concept/has_top.hpp>         // tmc::has_top<>
 #include <tmc/concept/is_always_false.hpp> // tmc::is_always_false<>
+#include <tmc/utility/declval.hpp>         // tmc::declval
+#include <tmc/utility/move.hpp>            // tmc::move
 
 
 namespace tmc::detail {
@@ -57,14 +58,14 @@ struct try_pop_result<C> {
 template <detail::is_stack C>
 struct try_pop_result<C> {
     
-    using type = std::optional<std::remove_reference_t<decltype( std::declval<C>().top() )>>;
+    using type = std::optional<std::remove_reference_t<decltype( tmc::declval<C>().top() )>>;
     
 };
 
 template <detail::is_queue C>
 struct try_pop_result<C> {
     
-    using type = std::optional<std::remove_reference_t<decltype( std::declval<C>().front() )>>;
+    using type = std::optional<std::remove_reference_t<decltype( tmc::declval<C>().front() )>>;
     
 };
 
@@ -90,7 +91,7 @@ struct try_pop_fn {
         
         if constexpr (detail::is_stack<C>) {
             
-            auto result = result_type{ std::move( container.top() ) };
+            auto result = result_type{ tmc::move( container.top() ) };
             
             container.pop();
             
@@ -98,7 +99,7 @@ struct try_pop_fn {
         }
         else {
             
-            auto result = result_type{ std::move( container.front() ) };
+            auto result = result_type{ tmc::move( container.front() ) };
             
             container.pop();
             
