@@ -3,65 +3,94 @@
 //
 // SPDX-License-Identifier: MIT
 
+// Content:
+//
+//    Optional-returning API for invoking nullable function objects (e.g. `std::function`)
+//
+//    This enables safe single-line expressions for functor invocation, for example:
+//    
+//       > const auto value = tmc::try_invoke( func, arg ).value_or( 0 );
+//
+//    If passed functor returns `void`, optional is replaced with boolean.
+//
+
 #pragma once
 
-#include <concepts>    // invocable<>
-#include <functional>  // invoke()
-#include <type_traits> // conditional_t<>
-#include <utility>     // forward()
+#include <concepts>    // std::invocable<>
+#include <functional>  // std::invoke()
+#include <optional>    // std::optional<>
+#include <type_traits> // std::conditional_t<>, std::invoke_result_t<>
+#include <utility>     // std::forward()
 
-#include <tmc/concept/is_bool_testable.hpp>
-#include <tmc/concept/is_non_void.hpp>
-#include <tmc/container/optional.hpp>
-#include <tmc/requirement/is_nothrow_constructible.hpp>
-#include <tmc/requirement/is_nothrow_invocable.hpp>
+#include <tmc/concept/is_bool_testable.hpp> // tmc::is_bool_testable<>
+#include <tmc/concept/is_non_void.hpp>      // tmc::is_non_void<>
 
 namespace tmc {
 
 template <class Func, class... Args>
     requires std::invocable<Func, Args...>
 class try_invoke_result {
+    
     using invoke_result = std::invoke_result_t<Func, Args...>;
+    
 public:
-    using type = std::conditional_t<is_non_void<invoke_result>, optional<invoke_result>, bool>;
+
+    using type = std::conditional_t<tmc::is_non_void<invoke_result>, std::optional<invoke_result>, bool>;
+    
 };
 
 template <class Func, class... Args>
     requires std::invocable<Func, Args...>
-using try_invoke_result_t = try_invoke_result<Func, Args...>::type;
+using try_invoke_result_t = tmc::try_invoke_result<Func, Args...>::type;
 
-// Attempt to invoke function object `func` with `args...` and forward its
-// return value as an optional (or `bool` for functions that return `void`).
-//
-// Use case: Invoking potentially nullable function objects, e.g. `std::function`:
-//
-//    > const auto value = tmc::try_invoke(func, arg).value_or(0);
-//
-template <class Func, class... Args>
-    requires std::invocable<Func, Args...>
-constexpr try_invoke_result_t<Func, Args...> try_invoke(Func&& func, Args&&... args)
-    noexcept(
-        is_nothrow_invocable<Func, Args...> and
-        is_nothrow_constructible<try_invoke_result_t<Func, Args...>, std::invoke_result_t<Func, Args...>>
-    )
-{
-    using result_type = try_invoke_result_t<Func, Args...>;
+} // namespace tmc
+
+
+namespace tmc {
+
+struct try_invoke_fn {
     
-    constexpr bool requires_test = is_boolean_testable<Func>;
-    constexpr bool returns_value = is_non_void<std::invoke_result_t<Func, Args...>>;
+    template <class Func, class... Args>
+        requires std::invocable<Func, Args...>
+    static constexpr auto operator()( Func && func, Args && ... args )
+        -> tmc::try_invoke_result_t<Func, Args...>
+    {
+        using result_type = tmc::try_invoke_result_t<Func, Args...>;
+        
+        constexpr bool requires_test = tmc::is_boolean_testable<Func>;
+        constexpr bool returns_value = tmc::is_non_void<std::invoke_result_t<Func, Args...>>;
+        
+        if constexpr (requires_test) {
+            
+            if constexpr (returns_value) {
+                
+                return func ? result_type{ std::invoke( func, std::forward<Args>( args )... ) } : result_type{};
+                
+            }
+            else {
+                
+                return func ? (std::invoke( func, std::forward<Args>( args )... ), true) : false;
+                
+            }
+            
+        }
+        else {
+            
+            if constexpr (returns_value) {
+                
+                return result_type{ std::invoke( func, std::forward<Args>( args )... ) };
+                
+            }
+            else {
+                
+                return (std::invoke( func, std::forward<Args>( args )... ), true);
+                
+            }
+        }
+    }
     
-    if constexpr (requires_test) {
-        if constexpr (returns_value)
-            return func ? result_type{ std::invoke(func, std::forward<Args>(args)...) } : result_type{};
-        else
-            return func ? (std::invoke(func, std::forward<Args>(args)...), true) : false;
-    }
-    else {
-        if constexpr (returns_value)
-            return result_type{ std::invoke(func, std::forward<Args>(args)...) };
-        else
-            return (std::invoke(func, std::forward<Args>(args)...), true);
-    }
-}
+};
+
+inline constexpr auto try_invoke = try_invoke_fn{};
 
 } // namespace tmc
