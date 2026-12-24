@@ -38,6 +38,8 @@ add_executable( ${DEV_UNIT_TEST_TARGET}
     "${DEV_UNIT_TEST_SOURCES}/view/through.cpp"
     
     "${DEV_UNIT_TEST_SOURCES}/utility/clone.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/utility/declval.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/utility/forward.cpp"
     "${DEV_UNIT_TEST_SOURCES}/utility/ignore.cpp"
     
 )
