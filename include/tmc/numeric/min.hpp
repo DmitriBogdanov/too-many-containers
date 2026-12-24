@@ -21,7 +21,7 @@ namespace tmc {
 struct min_fn {
     
     template <class T, std::strict_weak_order<T, T> Comp = tmc::less>
-    [[nodiscard]] static constexpr auto operator()( const T & lhs, const T & rhs, Comp comp = {} ) noexcept
+    [[nodiscard]] static constexpr auto operator()( const T & lhs, const T & rhs, Comp comp = {} )
         -> const T &
     {
         return tmc::invoke( comp, lhs, rhs ) ? lhs : rhs;
