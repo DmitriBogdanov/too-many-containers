@@ -1,32 +1,53 @@
-cmake_minimum_required(VERSION 3.21.0...3.22.1)
+cmake_minimum_required( VERSION 3.21.0...3.22.1 )
 
-project(
-    TMC
-    VERSION       0.21.0
-    DESCRIPTION  "Comprehensive container library for C++23"
-    HOMEPAGE_URL "https://github.com/DmitriBogdanov/too-many-containers"
+# Setup project
+
+set( DEV_PROJECT "tmc"    )
+set( DEV_VERSION "0.21.0" )
+
+set( DEV_DESCRIPTION "Comprehensive container library for C++23"             )
+set( DEV_REPOSITORY  "https://github.com/DmitriBogdanov/too-many-containers" )
+
+project( ${DEV_PROJECT}
+    VERSION      ${DEV_VERSION}
+    DESCRIPTION  ${DEV_DESCRIPTION}
+    HOMEPAGE_URL ${DEV_REPOSITORY}
 )
 
-# Create library target
-add_library(tmc_complete INTERFACE)
-add_library(tmc_detached INTERFACE)
+set( DEV_INTERFACE_TARGET "tmc_interface" )
+set( DEV_UNIT_TEST_TARGET "tmc_unit_test" )
 
-target_include_directories(tmc_complete INTERFACE "${PROJECT_SOURCE_DIR}/include"   )
-target_include_directories(tmc_complete INTERFACE "${PROJECT_SOURCE_DIR}/thirdparty")
-target_include_directories(tmc_detached INTERFACE "${PROJECT_SOURCE_DIR}/include"   )
+set( DEV_INTERFACE_ALIAS "tmc::tmc" )
 
-target_compile_features(tmc_complete INTERFACE cxx_std_23)
-target_compile_features(tmc_detached INTERFACE cxx_std_23)
+set( DEV_INTERFACE_HEADERS "${PROJECT_SOURCE_DIR}/include/"       )
+set( DEV_INTERFACE_SOURCES "${PROJECT_SOURCE_DIR}/source/"        )
+set( DEV_INTERFACE_OPTIONS "cxx_std_23"                           )
 
-add_library(too-many-containers::complete ALIAS tmc_complete)
-add_library(too-many-containers::detached ALIAS tmc_detached)
+set( DEV_UNIT_TEST_HEADERS "${PROJECT_SOURCE_DIR}/tests/include/" )
+set( DEV_UNIT_TEST_SOURCES "${PROJECT_SOURCE_DIR}/tests/source/"  )
+set( DEV_UNIT_TEST_OPTIONS "cxx_std_23"                           )
 
-# Project is top-level => build benchmarks & tests
-if("${CMAKE_SOURCE_DIR}" STREQUAL "${PROJECT_SOURCE_DIR}")
+# Create interface target
 
-    include(CTest)
-    enable_testing() # should be called before adding directories with tests
+add_library( ${DEV_INTERFACE_TARGET} INTERFACE )
+
+target_include_directories( ${DEV_INTERFACE_TARGET} INTERFACE ${DEV_INTERFACE_HEADERS} )
+target_compile_features   ( ${DEV_INTERFACE_TARGET} INTERFACE ${DEV_INTERFACE_OPTIONS} )
+
+# Create interface alias
+
+add_library( ${DEV_INTERFACE_ALIAS} ALIAS ${DEV_INTERFACE_TARGET} )
+
+# Project is top-level => build developer targets
+
+if( "${CMAKE_SOURCE_DIR}" STREQUAL "${PROJECT_SOURCE_DIR}" )
+
+    include( "${PROJECT_SOURCE_DIR}/cmake/CPM.cmake" )
     
-    add_subdirectory("tests")
+    include( CTest )
+    
+    enable_testing()
+    
+    add_subdirectory( "tests" )
     
 endif()

@@ -1,44 +1,63 @@
-# Create test target
-add_executable(tmc_test
-    "source/main.cpp"
-    "source/action/sort.cpp"
-    "source/action/filter_unique.cpp"
-    "source/concept/has_is_transparent.cpp"
-    "source/concurrency/spin_mutex.cpp"
-    "source/concurrency/atomic_mutex.cpp"
-    "source/concurrency/locked_ref.cpp"
-    "source/functional/less_by.cpp"
-    "source/functional/less_than.cpp"
-    "source/functional/singular_closure.cpp"
-    "source/functional/variadic_closure.cpp"
-    "source/iterator/back_emplace_iterator.cpp"
-    "source/numeric/approx.cpp"
-    "source/numeric/isfinite.cpp"
-    "source/optional/try_execute.cpp"
-    "source/optional/try_invoke.cpp"
-    "source/optional/try_pop.cpp"
-    "source/projection/bind.cpp"
-    "source/projection/element.cpp"
-    "source/projection/through.cpp"
-    "source/view/atomic.cpp"
-    "source/view/cast.cpp"
-    "source/view/construct.cpp"
-    "source/view/indices.cpp"
-    "source/view/through.cpp"
-    "source/utility/clone.cpp"
-    "source/utility/ignore.cpp"
+# Create unit test target
+
+add_executable( ${DEV_UNIT_TEST_TARGET}
+
+    "${DEV_UNIT_TEST_SOURCES}/main.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/action/sort.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/action/filter_unique.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/concept/has_is_transparent.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/concurrency/spin_mutex.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/concurrency/atomic_mutex.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/concurrency/locked_ref.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/functional/less_by.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/functional/less_than.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/functional/singular_closure.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/functional/variadic_closure.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/iterator/back_emplace_iterator.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/numeric/approx.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/numeric/isfinite.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/optional/try_execute.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/optional/try_invoke.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/optional/try_pop.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/projection/bind.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/projection/element.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/projection/through.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/view/atomic.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/view/cast.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/view/construct.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/view/indices.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/view/through.cpp"
+    
+    "${DEV_UNIT_TEST_SOURCES}/utility/clone.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/utility/ignore.cpp"
+    
 )
 
-target_compile_features   (tmc_test PRIVATE ${TMC_COMPILE_FEATURES}              )
-target_compile_options    (tmc_test PRIVATE ${TMC_TEST_COMPILER_FLAGS}           )
-target_link_options       (tmc_test PRIVATE ${TMC_TEST_LINKER_FLAGS}             )
-target_include_directories(tmc_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories( ${DEV_UNIT_TEST_TARGET} PRIVATE ${DEV_UNIT_TEST_HEADERS}     )
+target_compile_features   ( ${DEV_UNIT_TEST_TARGET} PRIVATE ${DEV_UNIT_TEST_OPTIONS}     )
+target_compile_options    ( ${DEV_UNIT_TEST_TARGET} PRIVATE ${UNIT_TEST_COMPILE_OPTIONS} )
+target_link_options       ( ${DEV_UNIT_TEST_TARGET} PRIVATE ${UNIT_TEST_LINKAGE_OPTIONS} )
 
-# Link the main library
-target_link_libraries(tmc_test too-many-containers::complete)
+# Fetch unit test dependencies
 
-# Register for CTest
-add_test(
-    NAME tmc_test
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/tmc_test --no-intro --no-path-filenames --force-colors
+CPMAddPackage(
+    URI  "gh:doctest/doctest#v2.5.3"
+    NAME "doctest"
 )
+
+target_link_libraries( ${DEV_UNIT_TEST_TARGET} PRIVATE ${DEV_INTERFACE_TARGET} doctest::doctest )
+
+# Register tests
+
+include( "${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake" )
+
+doctest_discover_tests( ${DEV_UNIT_TEST_TARGET} )

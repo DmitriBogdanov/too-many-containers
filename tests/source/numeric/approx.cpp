@@ -5,6 +5,8 @@
 
 #include <common/framework.hpp>
 
+#include <cstdint> // std::int32_t
+
 #include <tmc/numeric/approx.hpp> // tmc::approx
 
 
