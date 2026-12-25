@@ -17,7 +17,7 @@
 
 #include <tmc/concept/has_emplace_front.hpp> // tmc::has_emplace_front<>
 #include <tmc/iterator/emplace_args.hpp>     // tmc::emplace_args<>
-#include <tmc/utility/addressof.hpp>         // tmc::addressof
+#include <tmc/memory/addressof.hpp>         // tmc::addressof
 #include <tmc/utility/forward.hpp>           // tmc::forward
 #include <tmc/utility/move.hpp>              // tmc::move
 

@@ -14,8 +14,8 @@
 #include <concepts> // std::constructible_from<>, std::assignable_from<>
 #include <mutex>    // std::scoped_lock<>
 
+#include <tmc/memory/addressof.hpp>                     // tmc::addressof
 #include <tmc/requirement/is_nothrow_constructible.hpp> // tmc::is_nothrow_constructible<>
-#include <tmc/utility/addressof.hpp>                    // tmc::addressof
 #include <tmc/utility/forward.hpp>                      // tmc::forward
 
 
