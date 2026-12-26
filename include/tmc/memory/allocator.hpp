@@ -5,12 +5,13 @@
 
 // Content: 
 // 
-//    Default allocator used by the library
+//    Default allocators used by the library
 //
 
 #pragma once
 
-#include <memory> // std::allocator<>
+#include <memory>          // std::allocator<>
+#include <memory_resource> // std::pmr::polymorphic_allocator<>
 
 
 namespace tmc {
@@ -19,3 +20,11 @@ template <class T>
 using allocator = std::allocator<T>;
     
 } // namespace tmc
+
+
+namespace tmc::pmr {
+
+template <class T>
+using allocator = std::pmr::polymorphic_allocator<T>;
+    
+} // namespace tmc::pmr
