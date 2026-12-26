@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-#include <common/framework.hpp>
+#include <common/unit_test.hpp>
 
 #include <cstdint> // uint16_t, uint32_t, uint64_t
 #include <utility> // as_const(), move()

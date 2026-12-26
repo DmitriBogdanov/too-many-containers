@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-#include <common/framework.hpp>
+#include <common/unit_test.hpp>
 
 #include <concepts> // std::copyable<>, std::same_as<>
 #include <utility>  // std::as_const(), std::move()

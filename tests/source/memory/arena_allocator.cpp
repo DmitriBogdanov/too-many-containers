@@ -3,7 +3,8 @@
 //
 // SPDX-License-Identifier: MIT
 
-#include <common/framework.hpp>
+#include <common/benchmark.hpp>
+#include <common/unit_test.hpp>
 
 #include <cstdint> // std::uint64_t
 #include <vector>  // std::vector<>

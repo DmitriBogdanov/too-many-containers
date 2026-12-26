@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-#include <common/framework.hpp>
+#include <common/unit_test.hpp>
 
 #include <tmc/memory/null_allocator.hpp>     // tmc::null_allocator<>
 #include <tmc/memory/small_buffer_arena.hpp> // tmc::small_buffer_arena<>

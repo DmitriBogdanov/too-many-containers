@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-#include <common/framework.hpp>
+#include <common/unit_test.hpp>
 
 #include <tmc/concept/has_is_transparent.hpp>
 #include <tmc/functional/equal.hpp>

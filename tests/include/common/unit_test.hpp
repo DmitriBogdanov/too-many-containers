@@ -3,9 +3,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-#pragma once
+// Content:
+// 
+//    Common include of all unit tests
+// 
 
-// Content: Common include of all tests
+#pragma once
 
 #define DOCTEST_CONFIG_VOID_CAST_EXPRESSIONS
 // makes `CHECK_THROWS()` not warn for discarding [[nodiscard]]

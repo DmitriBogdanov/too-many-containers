@@ -61,7 +61,12 @@ CPMAddPackage(
     NAME "doctest"
 )
 
-target_link_libraries( ${DEV_UNIT_TEST_TARGET} PRIVATE ${DEV_INTERFACE_TARGET} doctest::doctest )
+CPMAddPackage(
+    URI  "gh:martinus/nanobench#v4.7.0"
+    NAME "nanobench"
+)
+
+target_link_libraries( ${DEV_UNIT_TEST_TARGET} PRIVATE ${DEV_INTERFACE_TARGET} doctest nanobench )
 
 # Register tests
 
