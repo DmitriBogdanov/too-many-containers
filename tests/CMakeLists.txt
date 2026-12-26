@@ -20,7 +20,9 @@ add_executable( ${DEV_UNIT_TEST_TARGET}
     
     "${DEV_UNIT_TEST_SOURCES}/iterator/back_emplace_iterator.cpp"
     
-    "${DEV_UNIT_TEST_SOURCES}/memory/static_buffer.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/memory/null_allocator.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/memory/arena_allocator.cpp"
+    "${DEV_UNIT_TEST_SOURCES}/memory/small_buffer_arena.cpp"
     
     "${DEV_UNIT_TEST_SOURCES}/numeric/approx.cpp"
     "${DEV_UNIT_TEST_SOURCES}/numeric/isfinite.cpp"
