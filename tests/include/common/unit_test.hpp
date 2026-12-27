@@ -17,3 +17,15 @@
 // makes assert macros faster to compile in exchange for slightly uglifying debugger stack trace
 
 #include <doctest.h> // TEST_CASE(), CHECK(), ...
+
+
+namespace ut {
+    
+using doctest::skip;
+using doctest::description;
+using doctest::timeout;
+using doctest::may_fail;
+using doctest::should_fail;
+using doctest::timeout;
+    
+} // namespace ut
